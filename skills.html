@@ -1,0 +1,1688 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Skills | CareerCanvas</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        :root {
+            --navy: #123458;
+            --teal: #4E8D9C;
+            --light: #F4F7FA;
+            --soft: #E5EEF2;
+            --white: #FFFFFF;
+            --text: #52616B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--light);
+            color: var(--navy);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ================= HEADER - SAME AS HOME ================= */
+
+        .navbar-bg {
+            background-color: #123458;
+            padding: 12px 0;
+        }
+
+        .navbar-brand img {
+            width: 220px;
+            height: auto;
+        }
+
+        .navbar-nav .nav-link {
+            color: #FFFFFF !important;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 10px 16px !important;
+            margin-left: 5px;
+            transition: 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: #4E8D9C !important;
+        }
+
+        .navbar {
+            border-top: 4px solid #4E8D9C;
+        }
+
+        .navbar-toggler {
+            border: 1px solid #4E8D9C;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        /* ================= COMMON ================= */
+
+        .section-padding {
+            padding: 85px 0;
+        }
+
+        .section-label {
+            color: var(--teal);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 17px;
+        }
+
+        .section-description {
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* ================= HERO ================= */
+
+        .skills-hero {
+            background:
+                radial-gradient(circle at 90% 15%, rgba(78,141,156,0.18), transparent 25%),
+                linear-gradient(120deg, #F4F7FA, #E5EEF2);
+            padding: 85px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: white;
+            color: var(--teal);
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid #D5E5E9;
+            margin-bottom: 22px;
+        }
+
+        .hero-tag span {
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            background: var(--teal);
+        }
+
+        .skills-hero h1 {
+            font-size: clamp(42px, 6vw, 65px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .skills-hero h1 span {
+            color: var(--teal);
+        }
+
+        .hero-text {
+            color: var(--text);
+            font-size: 17px;
+            line-height: 1.9;
+            max-width: 590px;
+            margin-bottom: 27px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: var(--navy);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: var(--teal);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            background: var(--navy);
+            color: white;
+            padding: 35px;
+            border-radius: 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(18,52,88,0.15);
+        }
+
+        .hero-visual::after {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            border: 30px solid rgba(78,141,156,0.2);
+            border-radius: 50%;
+            right: -80px;
+            bottom: -90px;
+        }
+
+        .visual-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .visual-top span {
+            font-size: 13px;
+            color: #C6D9E5;
+        }
+
+        .visual-top i {
+            color: #77B7C3;
+            font-size: 22px;
+        }
+
+        .visual-code {
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .code-line {
+            margin-bottom: 14px;
+            font-size: 14px;
+            color: #DCE8EF;
+        }
+
+        .code-line:last-child {
+            margin-bottom: 0;
+        }
+
+        .code-blue {
+            color: #80C5D1;
+        }
+
+        .code-green {
+            color: #B6DDBD;
+        }
+
+        .code-yellow {
+            color: #F4D28B;
+        }
+
+        /* ================= SKILL OVERVIEW ================= */
+
+        .overview-section {
+            margin-top: -35px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .overview-box {
+            background: white;
+            padding: 28px 15px;
+            border-radius: 15px;
+            box-shadow: 0 12px 35px rgba(18,52,88,0.08);
+        }
+
+        .overview-item {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .overview-item i {
+            font-size: 25px;
+            color: var(--teal);
+            margin-bottom: 12px;
+        }
+
+        .overview-item h5 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .overview-item p {
+            font-size: 13px;
+            color: var(--text);
+            margin: 0;
+        }
+
+        /* ================= TECHNICAL SKILLS ================= */
+
+        .skill-card {
+            background: white;
+            padding: 27px;
+            border-radius: 15px;
+            height: 100%;
+            border: 1px solid #EAF0F3;
+            transition: 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--teal);
+            box-shadow: 0 14px 30px rgba(18,52,88,0.08);
+        }
+
+        .skill-icon {
+            width: 58px;
+            height: 58px;
+            background: var(--soft);
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            color: var(--teal);
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover .skill-icon {
+            background: var(--teal);
+            color: white;
+        }
+
+        .skill-card h4 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 17px;
+        }
+
+        .skill-type {
+            display: inline-block;
+            background: var(--soft);
+            color: var(--navy);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* ================= PROFICIENCY ================= */
+
+        .proficiency-section {
+            background: white;
+        }
+
+        .proficiency-box {
+            background: var(--light);
+            padding: 35px;
+            border-radius: 17px;
+            height: 100%;
+        }
+
+        .proficiency-heading {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .proficiency-description {
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .progress-item {
+            margin-bottom: 24px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .progress-info span:last-child {
+            color: var(--teal);
+        }
+
+        .progress {
+            height: 9px;
+            background: #DDE7EC;
+            border-radius: 20px;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--navy), var(--teal));
+            border-radius: 20px;
+        }
+
+        .learning-box {
+            background: var(--navy);
+            color: white;
+            padding: 35px;
+            border-radius: 17px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .learning-box i {
+            font-size: 38px;
+            color: #80C5D1;
+            margin-bottom: 22px;
+        }
+
+        .learning-box h3 {
+            font-size: 29px;
+            margin-bottom: 15px;
+        }
+
+        .learning-box p {
+            color: #D6E3EB;
+            line-height: 1.9;
+        }
+
+        .learning-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 12px;
+        }
+
+        .learning-list li {
+            margin-bottom: 14px;
+            color: #E0EAF0;
+            font-size: 14px;
+        }
+
+        .learning-list i {
+            font-size: 14px;
+            margin: 0 10px 0 0;
+            color: #80C5D1;
+        }
+
+        /* ================= WORDPRESS SKILLS ================= */
+
+        .wordpress-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            height: 100%;
+            transition: 0.3s;
+            border: 1px solid #EAF0F3;
+        }
+
+        .wordpress-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(18,52,88,0.08);
+        }
+
+        .wordpress-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: var(--soft);
+            color: var(--teal);
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .wordpress-card h4 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .wordpress-card p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* ================= PROFESSIONAL SKILLS ================= */
+
+        .soft-section {
+            background: white;
+        }
+
+        .soft-skill {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 22px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .soft-skill:hover {
+            background: var(--soft);
+            transform: translateY(-5px);
+        }
+
+        .soft-skill i {
+            color: var(--teal);
+            font-size: 22px;
+            width: 28px;
+            text-align: center;
+        }
+
+        .soft-skill h5 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        /* ================= LEARNING MINDSET ================= */
+
+        .mindset-section {
+            padding: 75px 0;
+        }
+
+        .mindset-box {
+            background: linear-gradient(120deg, var(--navy), #1D5275);
+            border-radius: 18px;
+            padding: 45px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mindset-box i {
+            font-size: 38px;
+            color: #80C5D1;
+            margin-bottom: 20px;
+        }
+
+        .mindset-box h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .mindset-box p {
+            max-width: 650px;
+            margin: auto;
+            color: #DCE8EF;
+            line-height: 1.9;
+        }
+
+        /* ================= CTA ================= */
+
+        .skills-cta {
+            padding: 75px 20px;
+            text-align: center;
+            background: var(--soft);
+        }
+
+        .skills-cta h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .skills-cta p {
+            color: var(--text);
+            margin-bottom: 25px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 13px 28px;
+            background: var(--navy);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: var(--teal);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ================= FOOTER - SAME AS HOME ================= */
+
+        .footer-section {
+            background: #123458;
+            color: #FFFFFF;
+            padding: 70px 0 20px;
+        }
+
+        .footer-main {
+            padding-bottom: 45px;
+        }
+
+        .footer-logo {
+            width: 200px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .footer-description {
+            color: #D2DEE8;
+            line-height: 1.8;
+            font-size: 14px;
+            max-width: 300px;
+        }
+
+        .footer-heading {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 22px;
+            color: #FFFFFF;
+        }
+
+        .footer-heading::after {
+            content: "";
+            display: block;
+            width: 35px;
+            height: 3px;
+            background: #4E8D9C;
+            margin-top: 10px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 13px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #D2DEE8;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #4E8D9C;
+            padding-left: 5px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .footer-social a {
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: #4E8D9C;
+            border-color: #4E8D9C;
+            transform: translateY(-4px);
+        }
+
+        .footer-contact-text {
+            color: #D2DEE8;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .footer-contact-btn {
+            display: inline-block;
+            background: #4E8D9C;
+            color: #FFFFFF;
+            padding: 10px 22px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .footer-contact-btn:hover {
+            background: #FFFFFF;
+            color: #123458;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            padding-top: 22px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #D2DEE8;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 991px) {
+
+            .navbar-nav {
+                padding-top: 12px;
+            }
+
+            .navbar-nav .nav-link {
+                margin-left: 0;
+                padding: 10px 5px !important;
+            }
+
+            .hero-visual {
+                margin-top: 40px;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            .skills-hero {
+                padding: 65px 0 75px;
+            }
+
+            .skills-hero h1 {
+                font-size: 42px;
+            }
+
+            .section-padding {
+                padding: 65px 0;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .proficiency-box,
+            .learning-box {
+                padding: 25px;
+            }
+
+            .mindset-box {
+                padding: 35px 22px;
+            }
+
+            .mindset-box h2,
+            .skills-cta h2 {
+                font-size: 29px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- ================= HEADER - SAME AS HOME ================= -->
+
+    <nav class="navbar navbar-expand-lg navbar-light navbar-bg shadow shadow-lg border-top border-primary sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="CareerCanvas Logo">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#CV">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="CV">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="skills.html">Skills</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="projects.html">Projects</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="skills-hero">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-7">
+
+                    <div class="hero-tag">
+                        <span></span>
+                        MY TECHNICAL TOOLKIT
+                    </div>
+
+                    <h1>
+                        Skills That Turn
+                        <span>Ideas Into Reality.</span>
+                    </h1>
+
+                    <p class="hero-text">
+                        From designing beautiful interfaces to building websites
+                        with WordPress, I am continuously developing my technical
+                        skills and exploring new ways to create better digital experiences.
+                    </p>
+
+                    <a href="#technical-skills" class="hero-btn">
+                        Explore My Skills <i class="fas fa-arrow-down ms-2"></i>
+                    </a>
+
+                </div>
+
+                <div class="col-lg-5">
+
+                    <div class="hero-visual">
+
+                        <div class="visual-top">
+                            <span>MY DEVELOPMENT TOOLKIT</span>
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+
+                        <div class="visual-code">
+
+                            <div class="code-line">
+                                <span class="code-blue">const</span> developer = {
+                            </div>
+
+                            <div class="code-line">
+                                &nbsp;&nbsp;name: <span class="code-green">'Iqra'</span>,
+                            </div>
+
+                            <div class="code-line">
+                                &nbsp;&nbsp;focus: <span class="code-green">'Web Development'</span>,
+                            </div>
+
+                            <div class="code-line">
+                                &nbsp;&nbsp;skills: [
+                            </div>
+
+                            <div class="code-line">
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-yellow">'HTML'</span>,
+                                <span class="code-yellow">'CSS'</span>,
+                            </div>
+
+                            <div class="code-line">
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-yellow">'Bootstrap'</span>,
+                                <span class="code-yellow">'WordPress'</span>
+                            </div>
+
+                            <div class="code-line">
+                                &nbsp;&nbsp;],
+                            </div>
+
+                            <div class="code-line">
+                                &nbsp;&nbsp;mindset: <span class="code-green">'Always Learning'</span>
+                            </div>
+
+                            <div class="code-line">
+                                };
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SKILL OVERVIEW ================= -->
+
+    <section class="overview-section">
+
+        <div class="container">
+
+            <div class="overview-box">
+
+                <div class="row">
+
+                    <div class="col-6 col-md-3">
+
+                        <div class="overview-item">
+                            <i class="fas fa-code"></i>
+                            <h5>Frontend</h5>
+                            <p>Website Interfaces</p>
+                        </div>
+
+                    </div>
+
+                    <div class="col-6 col-md-3">
+
+                        <div class="overview-item">
+                            <i class="fab fa-wordpress"></i>
+                            <h5>WordPress</h5>
+                            <p>Website Development</p>
+                        </div>
+
+                    </div>
+
+                    <div class="col-6 col-md-3">
+
+                        <div class="overview-item">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h5>Responsive</h5>
+                            <p>All Screen Sizes</p>
+                        </div>
+
+                    </div>
+
+                    <div class="col-6 col-md-3">
+
+                        <div class="overview-item">
+                            <i class="fas fa-lightbulb"></i>
+                            <h5>Creative</h5>
+                            <p>Problem Solving</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= TECHNICAL SKILLS ================= -->
+
+    <section class="section-padding" id="technical-skills">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <p class="section-label">Technical Expertise</p>
+
+                <h2 class="section-title">My Technical Skills</h2>
+
+                <p class="section-description mx-auto" style="max-width:650px;">
+                    The technologies and tools I use to design, develop,
+                    and customize modern websites.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- HTML -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <i class="fab fa-html5"></i>
+                        </div>
+
+                        <h4>HTML5</h4>
+
+                        <p>
+                            Creating well-structured web pages using semantic
+                            HTML elements and organized content layouts.
+                        </p>
+
+                        <span class="skill-type">Frontend</span>
+
+                    </div>
+
+                </div>
+
+                <!-- CSS -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <i class="fab fa-css3-alt"></i>
+                        </div>
+
+                        <h4>CSS3</h4>
+
+                        <p>
+                            Styling websites with layouts, colors, typography,
+                            transitions, and attractive visual elements.
+                        </p>
+
+                        <span class="skill-type">Frontend</span>
+
+                    </div>
+
+                </div>
+
+                <!-- Bootstrap -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <i class="fab fa-bootstrap"></i>
+                        </div>
+
+                        <h4>Bootstrap</h4>
+
+                        <p>
+                            Developing responsive layouts using Bootstrap's
+                            grid system, components, and utility classes.
+                        </p>
+
+                        <span class="skill-type">Framework</span>
+
+                    </div>
+
+                </div>
+
+                <!-- JavaScript -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <i class="fab fa-js"></i>
+                        </div>
+
+                        <h4>JavaScript</h4>
+
+                        <p>
+                            Learning JavaScript fundamentals to understand
+                            interactive website behavior and functionality.
+                        </p>
+
+                        <span class="skill-type">Programming</span>
+
+                    </div>
+
+                </div>
+
+                <!-- PHP -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <i class="fab fa-php"></i>
+                        </div>
+
+                        <h4>PHP</h4>
+
+                        <p>
+                            Exploring server-side programming concepts
+                            and the fundamentals of dynamic websites.
+                        </p>
+
+                        <span class="skill-type">Backend</span>
+
+                    </div>
+
+                </div>
+
+                <!-- MySQL -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+
+                        <h4>MySQL</h4>
+
+                        <p>
+                            Understanding relational databases, data storage,
+                            and basic database management concepts.
+                        </p>
+
+                        <span class="skill-type">Database</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PROFICIENCY ================= -->
+
+    <section class="proficiency-section section-padding">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <p class="section-label">My Progress</p>
+
+                <h2 class="section-title">Skills & Proficiency</h2>
+
+                <p class="section-description mx-auto" style="max-width:650px;">
+                    A visual overview of my current skill development.
+                    These levels are illustrative and can be adjusted to reflect
+                    your actual experience.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-7">
+
+                    <div class="proficiency-box">
+
+                        <h3 class="proficiency-heading">Technical Knowledge</h3>
+
+                        <p class="proficiency-description">
+                            My current focus areas and estimated proficiency levels.
+                        </p>
+
+                        <div class="progress-item">
+
+                            <div class="progress-info">
+                                <span>HTML5</span>
+                                <span>90%</span>
+                            </div>
+
+                            <div class="progress">
+                                <div class="progress-bar" style="width:90%"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="progress-item">
+
+                            <div class="progress-info">
+                                <span>CSS3</span>
+                                <span>85%</span>
+                            </div>
+
+                            <div class="progress">
+                                <div class="progress-bar" style="width:85%"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="progress-item">
+
+                            <div class="progress-info">
+                                <span>Bootstrap</span>
+                                <span>80%</span>
+                            </div>
+
+                            <div class="progress">
+                                <div class="progress-bar" style="width:80%"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="progress-item">
+
+                            <div class="progress-info">
+                                <span>WordPress</span>
+                                <span>85%</span>
+                            </div>
+
+                            <div class="progress">
+                                <div class="progress-bar" style="width:85%"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="progress-item">
+
+                            <div class="progress-info">
+                                <span>Elementor</span>
+                                <span>80%</span>
+                            </div>
+
+                            <div class="progress">
+                                <div class="progress-bar" style="width:80%"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="progress-item mb-0">
+
+                            <div class="progress-info">
+                                <span>JavaScript</span>
+                                <span>60%</span>
+                            </div>
+
+                            <div class="progress">
+                                <div class="progress-bar" style="width:60%"></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-5">
+
+                    <div class="learning-box">
+
+                        <i class="fas fa-rocket"></i>
+
+                        <h3>Always Improving</h3>
+
+                        <p>
+                            Technology keeps evolving, and so do I.
+                            I believe in continuous learning and improving
+                            my abilities through practice and projects.
+                        </p>
+
+                        <ul class="learning-list">
+
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                Learning new technologies
+                            </li>
+
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                Building practical projects
+                            </li>
+
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                Improving problem-solving
+                            </li>
+
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                Exploring backend development
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= WORDPRESS SKILLS ================= -->
+
+    <section class="section-padding">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <p class="section-label">Website Development</p>
+
+                <h2 class="section-title">WordPress & Website Skills</h2>
+
+                <p class="section-description mx-auto" style="max-width:650px;">
+                    My practical experience with WordPress tools and
+                    website customization.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="wordpress-card">
+
+                        <div class="wordpress-icon">
+                            <i class="fab fa-wordpress"></i>
+                        </div>
+
+                        <h4>WordPress</h4>
+
+                        <p>
+                            Creating and managing websites, working with
+                            themes, plugins, and website settings.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="wordpress-card">
+
+                        <div class="wordpress-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+
+                        <h4>Elementor</h4>
+
+                        <p>
+                            Designing website pages with visual editing,
+                            sections, widgets, and custom layouts.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="wordpress-card">
+
+                        <div class="wordpress-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+
+                        <h4>Website Customization</h4>
+
+                        <p>
+                            Customizing website layouts, styles,
+                            typography, colors, and page elements.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="wordpress-card">
+
+                        <div class="wordpress-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+
+                        <h4>WooCommerce</h4>
+
+                        <p>
+                            Exploring e-commerce website features,
+                            product management, and online store layouts.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="wordpress-card">
+
+                        <div class="wordpress-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+
+                        <h4>Responsive Websites</h4>
+
+                        <p>
+                            Improving website appearance and usability
+                            across mobile, tablet, and desktop screens.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="wordpress-card">
+
+                        <div class="wordpress-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+
+                        <h4>Website Troubleshooting</h4>
+
+                        <p>
+                            Identifying layout and customization issues
+                            and working towards practical solutions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PROFESSIONAL SKILLS ================= -->
+
+    <section class="soft-section section-padding">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <p class="section-label">Beyond Coding</p>
+
+                <h2 class="section-title">Professional Strengths</h2>
+
+                <p class="section-description mx-auto" style="max-width:650px;">
+                    Good development also requires communication,
+                    creativity, and the ability to solve problems.
+                </p>
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-6 col-md-3">
+
+                    <div class="soft-skill">
+                        <i class="fas fa-lightbulb"></i>
+                        <h5>Creative Thinking</h5>
+                    </div>
+
+                </div>
+
+                <div class="col-6 col-md-3">
+
+                    <div class="soft-skill">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <h5>Problem Solving</h5>
+                    </div>
+
+                </div>
+
+                <div class="col-6 col-md-3">
+
+                    <div class="soft-skill">
+                        <i class="fas fa-book-open"></i>
+                        <h5>Quick Learning</h5>
+                    </div>
+
+                </div>
+
+                <div class="col-6 col-md-3">
+
+                    <div class="soft-skill">
+                        <i class="fas fa-users"></i>
+                        <h5>Teamwork</h5>
+                    </div>
+
+                </div>
+
+                <div class="col-6 col-md-3">
+
+                    <div class="soft-skill">
+                        <i class="fas fa-clock"></i>
+                        <h5>Time Management</h5>
+                    </div>
+
+                </div>
+
+                <div class="col-6 col-md-3">
+
+                    <div class="soft-skill">
+                        <i class="fas fa-comments"></i>
+                        <h5>Communication</h5>
+                    </div>
+
+                </div>
+
+                <div class="col-6 col-md-3">
+
+                    <div class="soft-skill">
+                        <i class="fas fa-sync-alt"></i>
+                        <h5>Adaptability</h5>
+                    </div>
+
+                </div>
+
+                <div class="col-6 col-md-3">
+
+                    <div class="soft-skill">
+                        <i class="fas fa-palette"></i>
+                        <h5>Creativity</h5>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MINDSET ================= -->
+
+    <section class="mindset-section">
+
+        <div class="container">
+
+            <div class="mindset-box">
+
+                <i class="fas fa-graduation-cap"></i>
+
+                <h2>Learning Today, Building Tomorrow.</h2>
+
+                <p>
+                    My journey in technology is just getting started.
+                    Every new challenge helps me grow, every project
+                    teaches me something valuable, and every skill
+                    brings me closer to my goals.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CTA ================= -->
+
+    <section class="skills-cta">
+
+        <div class="container">
+
+            <h2>Let's Build Something Great!</h2>
+
+            <p>
+                Interested in my work or have a project idea?
+                Let's connect and create something meaningful.
+            </p>
+
+            <a href="contact.html" class="cta-btn">
+                Contact Me <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER - SAME AS HOME ================= -->
+
+    <footer class="footer-section">
+
+        <div class="container">
+
+            <div class="row g-4 footer-main">
+
+                <div class="col-lg-4 col-md-6">
+
+                    <img src="images/logo.png" alt="CareerCanvas Logo" class="footer-logo">
+
+                    <p class="footer-description">
+                        CareerCanvas is my personal portfolio where I showcase
+                        my skills, projects, experience, and passion for web development.
+                    </p>
+
+                    <div class="footer-social">
+
+                        <a href="#" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="#" aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+
+                        <a href="mailto:iqrarasheed1157@email.com" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+
+                    <h5 class="footer-heading">Explore</h5>
+
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Me</a></li>
+                        <li><a href="skills.html">My Skills</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5 class="footer-heading">What I Do</h5>
+
+                    <ul class="footer-links">
+                        <li><a href="skills.html">Frontend Development</a></li>
+                        <li><a href="skills.html">WordPress Development</a></li>
+                        <li><a href="skills.html">Website Design</a></li>
+                        <li><a href="skills.html">Responsive Websites</a></li>
+                        <li><a href="projects.html">Website Projects</a></li>
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5 class="footer-heading">Let's Connect</h5>
+
+                    <p class="footer-contact-text">
+                        Have a question, project idea, or collaboration in mind?
+                        Feel free to get in touch.
+                    </p>
+
+                    <a href="contact.html" class="footer-contact-btn">
+                        Contact Me <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>© 2026 CareerCanvas. All Rights Reserved.</p>
+
+                <p>Designed & Developed with Passion.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap JS for Navbar -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

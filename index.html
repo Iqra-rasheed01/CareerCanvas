@@ -1,975 +1,1220 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> CareerCanvas |Protfolio </title>
 
-    <!--CSS Bootstrap-->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>CareerCanvas | Personal Portfolio</title>
 
-</head>
-<style>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-/* General Styling */
-body {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #F4F7FA;
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #123458;
+            --teal: #4E8D9C;
+            --light-bg: #F4F7FA;
+            --light-teal: #E5EEF2;
+            --text: #52616B;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--light-bg);
+            color: var(--text);
+        }
+
+        a {
+            transition: 0.3s ease;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar-bg {
+            background: var(--navy);
+            padding: 12px 0;
+            border-top: 4px solid var(--teal);
+        }
+
+        .navbar-brand img {
+            width: 205px;
+            height: auto;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--white) !important;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 12px 16px !important;
+            margin-left: 5px;
+            position: relative;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 5px;
+            left: 16px;
+            background: #8CC5D0;
+            transition: 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: #8CC5D0 !important;
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: calc(100% - 32px);
+        }
+
+        .navbar-toggler {
+            border: 1px solid var(--teal);
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(78, 141, 156, 0.3);
+        }
+
+        .navbar-toggler-icon {
+            filter: brightness(0) invert(1);
+        }
+
+        /* ================= HERO SECTION ================= */
+
+        .home-section {
+            padding: 95px 0;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 90% 20%, rgba(78, 141, 156, 0.13), transparent 25%),
+                var(--light-bg);
+        }
+
+        .home-section::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 35px solid rgba(78, 141, 156, 0.07);
+            border-radius: 50%;
+            top: -120px;
+            left: -100px;
+        }
+
+        .home-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-text {
+            display: inline-block;
+            color: var(--teal);
+            background: var(--light-teal);
+            padding: 10px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            margin-bottom: 25px;
+        }
+
+        .home-content h1 {
+            color: var(--navy);
+            font-size: 62px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 15px;
+        }
+
+        .home-content h1 span {
+            color: var(--teal);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .home-content h2 {
+            color: var(--navy);
+            font-size: 27px;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .role-divider {
+            color: var(--teal);
+            padding: 0 5px;
+        }
+
+        .home-description {
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 580px;
+        }
+
+        .home-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .home-buttons .btn {
+            padding: 13px 25px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 6px;
+            transition: 0.3s ease;
+        }
+
+        .home-buttons .btn-primary {
+            background: var(--navy);
+            border-color: var(--navy);
+        }
+
+        .home-buttons .btn-primary:hover {
+            background: var(--teal);
+            border-color: var(--teal);
+            transform: translateY(-4px);
+        }
+
+        .home-buttons .btn-outline {
+            background: transparent;
+            color: var(--navy);
+            border: 2px solid var(--teal);
+        }
+
+        .home-buttons .btn-outline:hover {
+            background: var(--teal);
+            color: var(--white);
+            transform: translateY(-4px);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .social-links a {
+            color: var(--navy);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .social-links a:hover {
+            color: var(--teal);
+            transform: translateY(-3px);
+        }
+
+        
+/* ================= PROFILE IMAGE ================= */
+
+.home-image {
+    position: relative;
+    display: inline-block;
+    padding: 15px;
+    z-index: 1;
 }
-
-/* Navbar Styling */
-.navbar-bg {
-    background-color: #123458;
-    padding: 12px 0;
-}
-
-/* Logo */
-.navbar-brand img {
-    width: 230px;
-    height: auto;
-}
-
-/* Navigation Links */
-.navbar-nav .nav-link {
-    color: #FFFFFF !important;
-    font-size: 16px;
-    font-weight: 600;
-    padding: 10px 16px !important;
-    margin-left: 5px;
-    transition: all 0.3s ease;
-}
-
 /* Hover Effect */
-.navbar-nav .nav-link:hover {
-    color: #4E8D9C !important;
+.home-image:hover::before {
+    transform: rotate(0deg);
 }
-
-/* Active Link */
-.navbar-nav .nav-link.active {
-    color: #4E8D9C !important;
-}
-
-/* Navbar Toggler */
-.navbar-toggler {
-    border: 1px solid #4E8D9C;
-    padding: 6px 10px;
-}
-
-.navbar-toggler:focus {
-    box-shadow: 0 0 5px #4E8D9C;
-}
-
-/* Top Border */
-.navbar {
-    border-top: 4px solid #4E8D9C !important;
-}
-
-/* Responsive Styling */
-@media (max-width: 991px) {
-    .navbar-nav {
-        padding-top: 15px;
-    }
-
-    .navbar-nav .nav-link {
-        padding: 10px 5px !important;
-        margin-left: 0;
-    }
-}
-
-
-/* ================= HOME HERO SECTION ================= */
-
-.home-section {
-    background-color: #F4F7FA;
-    padding: 90px 0;
-}
-
-.welcome-text,
-.section-subtitle {
-    color: #4E8D9C;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 18px;
-}
-
-.home-content h1 {
-    color: #123458;
-    font-size: 52px;
-    font-weight: 800;
-    margin-bottom: 15px;
-    line-height: 1.2;
-}
-
-.home-content h1 span {
-    color: #4E8D9C;
-}
-
-.home-content h2 {
-    color: #123458;
-    font-size: 27px;
-    font-weight: 600;
-    line-height: 1.5;
-    margin-bottom: 20px;
-}
-
-.role-divider {
-    color: #4E8D9C;
-}
-
-.home-description {
-    color: #52616B;
-    font-size: 16px;
-    line-height: 1.9;
-    max-width: 570px;
-}
-
-
-/* Home Buttons */
-
-.home-buttons {
-    margin-top: 30px;
-}
-
-.home-buttons .btn {
-    padding: 12px 25px;
-    font-weight: 600;
-    border-radius: 5px;
-    margin-right: 10px;
-    transition: 0.3s ease;
-}
-
-.home-buttons .btn-primary {
-    background-color: #123458;
-    border-color: #123458;
-}
-
-.home-buttons .btn-primary:hover {
-    background-color: #4E8D9C;
-    border-color: #4E8D9C;
-}
-
-.home-buttons .btn-outline {
-    color: #123458;
-    border: 2px solid #4E8D9C;
-}
-
-.home-buttons .btn-outline:hover {
-    background-color: #4E8D9C;
-    color: #FFFFFF;
-}
-
-
-/* Social Links */
-
-.social-links {
-    margin-top: 30px;
-}
-
-.social-links a {
-    color: #123458;
-    text-decoration: none;
-    font-weight: 600;
-    margin-right: 20px;
-    transition: 0.3s;
-}
-
-.social-links a:hover {
-    color: #4E8D9C;
-}
-
-
-/* Profile Image */
-
-.home-image img {
-    width: 100%;
-    max-width: 360px;
-    height: 420px;
-    object-fit: cover;
-    border-radius: 20px;
-    border: 6px solid #E5EEF2;
-    box-shadow: 15px 15px 0 #4E8D9C;
-}
-
-
-/* ================= INTRODUCTION SECTION ================= */
-
-.intro-section {
-    background-color: #FFFFFF;
-    padding: 80px 0;
-}
-
-.intro-section h2,
-.expertise-section h2 {
-    color: #123458;
-    font-size: 34px;
-    font-weight: 700;
-    margin-bottom: 20px;
-}
-
-.intro-description {
-    color: #52616B;
-    font-size: 16px;
-    line-height: 1.9;
-    max-width: 750px;
-    margin: 0 auto 25px;
-}
-
-.learn-more {
-    color: #4E8D9C;
-    font-weight: 700;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.learn-more:hover {
-    color: #123458;
-}
-
-
-/* ================= EXPERTISE SECTION ================= */
-
-.expertise-section {
-    background-color: #F4F7FA;
-    padding: 80px 0;
-}
-
-.expertise-intro {
-    color: #52616B;
-    font-size: 16px;
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.7;
-}
-
-
-/* Expertise Cards */
-
-.expertise-card {
-    background-color: #FFFFFF;
-    border: 1px solid #E5EEF2;
-    border-bottom: 4px solid #4E8D9C;
-    border-radius: 12px;
-    padding: 35px 28px;
-    height: 100%;
-    transition: 0.3s ease;
-}
-
-.expertise-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 10px 25px rgba(18, 52, 88, 0.10);
-}
-
-.expertise-card h4 {
-    color: #123458;
-    font-size: 21px;
-    font-weight: 700;
-    margin-bottom: 18px;
-}
-
-.expertise-card p {
-    color: #52616B;
-    font-size: 15px;
-    line-height: 1.8;
-    margin-bottom: 0;
-}
-
-
-/* ================= RESPONSIVE DESIGN ================= */
-
-@media (max-width: 991px) {
-
-    .home-section {
-        padding: 65px 0;
-    }
-
-    .home-content {
-        text-align: center;
-        margin-bottom: 45px;
-    }
-
-    .home-content h1 {
-        font-size: 42px;
-    }
-
-    .home-content h2 {
-        font-size: 23px;
-    }
-
-    .home-description {
-        margin: 0 auto;
-    }
-
-    .home-image img {
-        max-width: 320px;
-        height: 360px;
-    }
-
-}
-
-@media (max-width: 576px) {
-
-    .home-content h1 {
-        font-size: 34px;
-    }
-
-    .home-content h2 {
-        font-size: 21px;
-    }
-
-    .home-description {
-        font-size: 15px;
-    }
-
-    .home-buttons .btn {
-        margin: 5px;
-    }
-
-    .home-image img {
-        max-width: 270px;
-        height: 310px;
-    }
-
-    .intro-section,
-    .expertise-section {
-        padding: 55px 0;
-    }
-
-    .intro-section h2,
-    .expertise-section h2 {
-        font-size: 27px;
-    }
-
-}
-
-
-
-/* Call To Action Section */
-.cta-section {
-    background-color: #F4F7FA;
-    padding: 75px 15px;
-    text-align: center;
-}
-
-.cta-section h2 {
-    color: #123458;
-    font-size: 36px;
-    font-weight: 800;
-    margin-bottom: 12px;
-}
-
-.cta-section h2 span {
-    color: #4E8D9C;
-}
-
-.cta-section p {
-    color: #52616B;
-    font-size: 16px;
-    margin-bottom: 27px;
-}
-
-.cta-btn {
-    display: inline-block;
-    background-color: #4E8D9C;
-    color: #FFFFFF;
-    padding: 15px 26px;
-    border-radius: 7px;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    transition: 0.3s ease;
-}
-
-.cta-btn:hover {
-    background-color: #123458;
-    color: #FFFFFF;
-    transform: translateY(-3px);
-}
-
-/* Responsive Design */
-@media (max-width: 576px) {
-    .cta-section {
-        padding: 55px 15px;
-    }
-
-    .cta-section h2 {
-        font-size: 27px;
-    }
-
-    .cta-section p {
-        font-size: 14px;
-    }
-}
-
-
-
-
-/* ================= PROFESSIONAL FOOTER ================= */
-
-.footer-section {
-    background-color: #123458;
-    color: #FFFFFF;
-    padding: 70px 0 20px;
-    position: relative;
-}
-
-/* Footer Main */
-
-.footer-main {
-    padding-bottom: 45px;
-}
-
-/* Logo */
-
-.footer-logo {
-    display: inline-block;
-    margin-bottom: 18px;
-}
-
-.footer-logo img {
-    width: 210px;
-    height: auto;
-}
-
-/* Brand Description */
-
-.footer-description {
-    color: #D5E0E9;
-    font-size: 14px;
-    line-height: 1.9;
-    max-width: 340px;
-    margin-bottom: 25px;
-}
-
-/* Social Links */
-
-.footer-social {
-    display: flex;
-    gap: 12px;
-}
-
-.footer-social a {
-    width: 38px;
-    height: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #4E8D9C;
-    border-radius: 50%;
-    color: #FFFFFF;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    transition: 0.3s ease;
-}
-
-.footer-social a:hover {
-    background-color: #4E8D9C;
-    color: #FFFFFF;
-    transform: translateY(-4px);
-}
-
-/* Footer Headings */
-
-.footer-heading {
-    color: #FFFFFF;
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 25px;
-    position: relative;
-    padding-bottom: 12px;
-}
-
-.footer-heading::after {
+/* Decorative Circle */
+.home-image::after {
     content: "";
     position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 38px;
-    height: 3px;
-    background-color: #4E8D9C;
-    border-radius: 5px;
-}
-
-/* Footer Lists */
-
-.footer-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.footer-links li {
-    margin-bottom: 14px;
-}
-
-.footer-links a {
-    color: #D5E0E9;
-    font-size: 14px;
-    text-decoration: none;
-    transition: 0.3s ease;
-}
-
-.footer-links a:hover {
-    color: #4E8D9C;
-    padding-left: 6px;
-}
-
-/* Contact Content */
-
-.footer-contact-text {
-    color: #D5E0E9;
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 15px;
-}
-
-.footer-email {
-    color: #FFFFFF;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: 0.3s;
-    overflow-wrap: anywhere;
-}
-
-.footer-email:hover {
-    color: #4E8D9C;
-}
-
-/* Availability */
-
-.availability {
-    color: #D5E0E9;
-    font-size: 13px;
-    margin-top: 18px;
-}
-
-.availability-dot {
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    background-color: #4E8D9C;
+    width: 65px;
+    height: 65px;
+    right: -12px;
+    top: -12px;
+    background: var(--teal);
+    border: 7px solid var(--light-bg);
     border-radius: 50%;
-    margin-right: 7px;
+    z-index: 2;
 }
 
-/* Contact Button */
-
-.footer-contact-btn {
-    display: inline-block;
-    margin-top: 8px;
-    padding: 10px 19px;
-    background-color: #4E8D9C;
-    color: #FFFFFF;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    border-radius: 5px;
-    transition: 0.3s ease;
+/* Teal Decorative Background */
+.home-image::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: var(--teal);
+    border-radius: 18px;
+    transform: rotate(4deg);
+    z-index: -1;
+    transition: 0.4s ease;
 }
 
-.footer-contact-btn:hover {
-    background-color: #FFFFFF;
-    color: #123458;
+/* Square Profile Image */
+.home-image img {
+    display: block;
+    width: 360px;
+    height: 360px;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 15px;
+    border: 6px solid var(--white);
+    position: relative;
+    z-index: 1;
+    box-shadow: none;
+    transition: 0.4s ease;
 }
 
-/* Footer Bottom */
 
-.footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
-    padding-top: 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
 
-.footer-bottom p {
-    color: #D5E0E9;
-    font-size: 13px;
-    margin: 0;
-}
-
-.footer-bottom span {
-    color: #4E8D9C;
-    font-weight: 700;
-}
-
-/* Responsive Footer */
-
-@media (max-width: 767px) {
-
-    .footer-section {
-        padding: 50px 0 20px;
+/* Responsive */
+@media (max-width: 991px) {
+    .home-image img {
+        width: 320px;
+        height: 320px;
     }
-
-    .footer-main {
-        padding-bottom: 30px;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        text-align: center;
-    }
-
 }
 
 
 
-</style>
+        /* ================= INTRODUCTION ================= */
+
+        .intro-section {
+            background: var(--white);
+            padding: 85px 0;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            color: var(--teal);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 13px;
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .intro-description {
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 760px;
+            margin: 0 auto 25px;
+        }
+
+        .learn-more {
+            display: inline-block;
+            color: var(--teal);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 2px solid var(--teal);
+            padding-bottom: 5px;
+        }
+
+        .learn-more:hover {
+            color: var(--navy);
+            border-color: var(--navy);
+            padding-left: 5px;
+        }
+
+        /* ================= EXPERTISE SECTION ================= */
+
+        .expertise-section {
+            padding: 90px 0;
+            background: var(--light-bg);
+        }
+
+        .section-description {
+            max-width: 700px;
+            margin: auto;
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .expertise-card {
+            background: var(--white);
+            border: 1px solid #E5EEF2;
+            border-radius: 13px;
+            padding: 35px 28px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            transition: 0.35s ease;
+        }
+
+        .expertise-card::before {
+            content: "";
+            position: absolute;
+            height: 4px;
+            width: 100%;
+            left: 0;
+            top: 0;
+            background: var(--teal);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: 0.35s;
+        }
+
+        .expertise-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--teal);
+        }
+
+        .expertise-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .expertise-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 58px;
+            height: 58px;
+            background: var(--light-teal);
+            color: var(--navy);
+            border-radius: 12px;
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .expertise-card:hover .expertise-icon {
+            background: var(--navy);
+            color: var(--white);
+            transform: rotate(-5deg);
+        }
+
+        .expertise-card h4 {
+            color: var(--navy);
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .expertise-card p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .card-link {
+            color: var(--teal);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .card-link:hover {
+            color: var(--navy);
+            padding-left: 5px;
+        }
+
+        /* ================= SKILLS SECTION ================= */
+
+        .skills-section {
+            background: var(--white);
+            padding: 75px 0;
+        }
+
+        .skill-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .skill-tags span {
+            background: var(--light-bg);
+            color: var(--navy);
+            border: 1px solid #DCE7ED;
+            border-radius: 7px;
+            padding: 12px 21px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .skill-tags span:hover {
+            background: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+            transform: translateY(-4px);
+        }
+
+        /* ================= CTA SECTION ================= */
+
+        .cta-section {
+            padding: 85px 0;
+            background: var(--light-bg);
+        }
+
+        .cta-card {
+            background: linear-gradient(120deg, #123458, #1C506F);
+            border-radius: 18px;
+            padding: 65px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card::before,
+        .cta-card::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 25px solid rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+        }
+
+        .cta-card::before {
+            top: -90px;
+            left: -60px;
+        }
+
+        .cta-card::after {
+            bottom: -110px;
+            right: -50px;
+        }
+
+        .cta-card h2 {
+            color: var(--white);
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-card h2 span {
+            color: #8CC5D0;
+        }
+
+        .cta-card p {
+            color: #D5E0E9;
+            font-size: 15px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--teal);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-btn:hover {
+            background: var(--white);
+            color: var(--navy);
+            transform: translateY(-4px);
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer-section {
+            background: var(--navy);
+            color: var(--white);
+            padding: 70px 0 20px;
+        }
+
+        .footer-main {
+            padding-bottom: 45px;
+        }
+
+        .footer-logo {
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+
+        .footer-logo img {
+            width: 200px;
+            height: auto;
+        }
+
+        .footer-description,
+        .footer-contact-text {
+            color: #D5E0E9;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .footer-description {
+            max-width: 340px;
+            margin-bottom: 25px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--teal);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .footer-social a:hover {
+            background: var(--teal);
+            transform: translateY(-4px);
+        }
+
+        .footer-heading {
+            color: var(--white);
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-heading::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 38px;
+            height: 3px;
+            background: var(--teal);
+            border-radius: 5px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 14px;
+        }
+
+        .footer-links a {
+            color: #D5E0E9;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #8CC5D0;
+            padding-left: 6px;
+        }
+
+        .footer-email {
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .footer-email:hover {
+            color: #8CC5D0;
+        }
+
+        .footer-availability {
+            color: #D5E0E9;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+
+        .footer-availability span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #42A879;
+            border-radius: 50%;
+            margin-right: 7px;
+        }
+
+        .footer-contact-btn {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 10px 19px;
+            background: var(--teal);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 5px;
+        }
+
+        .footer-contact-btn:hover {
+            background: var(--white);
+            color: var(--navy);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            padding-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom p {
+            color: #D5E0E9;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .footer-bottom span {
+            color: #8CC5D0;
+            font-weight: 800;
+        }
+
+        /* ================= RESPONSIVE DESIGN ================= */
+
+        @media (max-width: 991px) {
+
+            .home-section {
+                padding: 70px 0;
+            }
+
+            .home-content {
+                text-align: center;
+                margin-bottom: 55px;
+            }
+
+            .home-content h1 {
+                font-size: 50px;
+            }
+
+            .home-description {
+                margin: auto;
+            }
+
+            .home-buttons,
+            .social-links {
+                justify-content: center;
+            }
+
+            .home-image img {
+                width: 310px;
+                height: 310px;
+            }
+
+            .image-label {
+                left: -15px;
+            }
+        }
+
+        @media (max-width: 767px) {
+
+            .navbar-brand img {
+                width: 175px;
+            }
+
+            .navbar-nav {
+                padding-top: 15px;
+            }
+
+            .navbar-nav .nav-link {
+                margin-left: 0;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .cta-card {
+                padding: 50px 20px;
+            }
+
+            .cta-card h2 {
+                font-size: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .home-section {
+                padding: 60px 0;
+            }
+
+            .home-content h1 {
+                font-size: 42px;
+            }
+
+            .home-content h2 {
+                font-size: 21px;
+            }
+
+            .home-description {
+                font-size: 14px;
+            }
+
+            .home-image img {
+                width: 260px;
+                height: 260px;
+            }
+
+            .image-label {
+                left: -5px;
+                bottom: 25px;
+                font-size: 10px;
+                padding: 10px 12px;
+            }
+
+            .intro-section,
+            .expertise-section,
+            .skills-section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+
+            .expertise-card {
+                padding: 28px 23px;
+            }
+
+            .cta-section {
+                padding: 60px 0;
+            }
+
+            .cta-card h2 {
+                font-size: 27px;
+            }
+
+            .footer-section {
+                padding: 50px 0 20px;
+            }
+        }
+
+    </style>
+</head>
+
 <body>
+
     <!-- ================= NAVBAR ================= -->
 
-<header>
-    <nav class="navbar navbar-expand-lg navbar-light navbar-bg shadow shadow-lg border-top border-primary">
-        <div class="container">
-            <a class="navbar-brand" href="#">
-                <img src="images\CareerCanvas_Logo.png" width="250px" height="75px" alt=" logo">
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#CV"
-                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-bg shadow">
+            <div class="container">
+
+                <a class="navbar-brand" href="index.html">
+                    <img src="images\CareerCanvas_Logo.png" alt="CareerCanvas Logo">
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#CV" aria-controls="CV"
+                    aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="CV">
+                </button>
+
+                <div class="collapse navbar-collapse" id="CV">
                     <ul class="navbar-nav ms-auto">
+
                         <li class="nav-item">
-                            <a href="#" class="nav-link">Home</a>
+                            <a href="index.html" class="nav-link active">Home</a>
                         </li>
+
                         <li class="nav-item">
-                            <a href="#" class="nav-link">About</a>
+                            <a href="about.html" class="nav-link">About</a>
                         </li>
+
                         <li class="nav-item">
-                            <a href="#" class="nav-link">Skills</a>
+                            <a href="skills.html" class="nav-link">Skills</a>
                         </li>
+
                         <li class="nav-item">
-                            <a href="#" class="nav-link">Project</a>
+                            <a href="projects.html" class="nav-link">Projects</a>
                         </li>
+
                         <li class="nav-item">
-                            <a href="#" class="nav-link">Contact</a>
+                            <a href="contact.html" class="nav-link">Contact</a>
                         </li>
+
                     </ul>
                 </div>
+
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="home-section">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-7 home-content">
+
+                    <p class="welcome-text">
+                        HELLO & WELCOME TO MY PORTFOLIO
+                    </p>
+
+                    <h1>Hi, I'm <span>Iqra.</span></h1>
+
+                    <h2>
+                        Full Stack Developer
+                        <span class="role-divider">&</span>
+                        WordPress Developer
+                    </h2>
+
+                    <p class="home-description">
+                        I create modern, responsive and user-friendly websites
+                        that combine creative design with functional development.
+                        From building engaging front-end experiences to customizing
+                        WordPress websites, I enjoy turning ideas into meaningful
+                        digital solutions.
+                    </p>
+
+                    <div class="home-buttons">
+
+                        <a href="projects.html" class="btn btn-primary">
+                            Explore My Work →
+                        </a>
+
+                        <a href="contact.html" class="btn btn-outline">
+                            Let's Connect
+                        </a>
+
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#" target="_blank">LinkedIn ↗</a>
+                        <a href="#" target="_blank">GitHub ↗</a>
+                        <a href="mailto:your@email.com">Email ↗</a>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-5 text-center">
+
+                    <div class="home-image">
+
+                        <img src="images/img.JPG" alt="Iqra Profile Picture">
+
+                        <div class="image-label">
+                            WordPress & Web Developer
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
         </div>
+    </section>
 
-    </nav>
-</header>
 
-<!-- ================= HOME HERO SECTION ================= -->
+    <!-- ================= INTRODUCTION SECTION ================= -->
 
-<section class="home-section">
-    <div class="container">
-        <div class="row align-items-center">
+    <section class="intro-section">
+        <div class="container">
 
-            <!-- Left Content -->
-            <div class="col-lg-7 home-content">
+            <p class="section-subtitle">A LITTLE ABOUT MY WORK</p>
 
-                <p class="welcome-text">
-                    HELLO & WELCOME TO MY PORTFOLIO
+            <h2 class="section-title">
+                Building Digital Experiences That Matter
+            </h2>
+
+            <p class="intro-description">
+                I believe a great website is more than just its appearance.
+                It should be visually appealing, easy to navigate and deliver
+                a smooth user experience. I combine creativity and technical
+                knowledge to develop websites that bring ideas to life.
+            </p>
+
+            <a href="about.html" class="learn-more">
+                Discover My Journey →
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- ================= EXPERTISE SECTION ================= -->
+
+    <section class="expertise-section">
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <p class="section-subtitle">WHAT I SPECIALIZE IN</p>
+
+                <h2 class="section-title">My Expertise</h2>
+
+                <p class="section-description">
+                    Combining technical knowledge and creativity
+                    to build better web experiences.
                 </p>
 
-                <h1>
-                    Hi, I'm <span>Iqra</span>
-                </h1>
+            </div>
 
-                <h2>
-                    Full Stack Developer
-                    <span class="role-divider">&</span>
-                    WordPress Developer
-                </h2>
+            <div class="row g-4">
 
-                <p class="home-description">
-                    I specialize in creating modern, responsive and
-                    user-friendly websites. From developing interactive
-                    front-end experiences to building functional
-                    back-end solutions and customizing WordPress
-                    websites, I turn ideas into meaningful digital
-                    experiences.
+                <div class="col-md-6 col-lg-4">
+                    <div class="expertise-card">
+
+                        <div class="expertise-icon">01</div>
+
+                        <h4>Frontend Development</h4>
+
+                        <p>
+                            Designing clean, attractive and responsive
+                            interfaces using HTML, CSS, Bootstrap and
+                            JavaScript to create engaging user experiences.
+                        </p>
+
+                        <a href="skills.html" class="card-link">
+                            Explore Skills →
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="expertise-card">
+
+                        <div class="expertise-icon">02</div>
+
+                        <h4>Backend Development</h4>
+
+                        <p>
+                            Exploring website functionality, server-side
+                            logic and database integration to understand
+                            how dynamic websites work.
+                        </p>
+
+                        <a href="skills.html" class="card-link">
+                            Explore Skills →
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="expertise-card">
+
+                        <div class="expertise-icon">03</div>
+
+                        <h4>WordPress Development</h4>
+
+                        <p>
+                            Creating and customizing professional websites
+                            with WordPress and Elementor, focusing on design,
+                            functionality and usability.
+                        </p>
+
+                        <a href="skills.html" class="card-link">
+                            Explore Skills →
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= TECHNOLOGY SECTION ================= -->
+
+    <section class="skills-section">
+        <div class="container text-center">
+
+            <p class="section-subtitle">TOOLS & TECHNOLOGIES</p>
+
+            <h2 class="section-title">Technologies I Work With</h2>
+
+            <p class="section-description">
+                The tools and technologies I use to design,
+                develop and customize websites.
+            </p>
+
+            <div class="skill-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Bootstrap</span>
+                <span>JavaScript</span>
+                <span>WordPress</span>
+                <span>Elementor</span>
+                <span>Responsive Design</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= CALL TO ACTION ================= -->
+
+    <section class="cta-section">
+        <div class="container">
+
+            <div class="cta-card">
+
+                <h2>Have a Project in <span>Mind?</span></h2>
+
+                <p>
+                    Let's discuss how we can turn your ideas
+                    into a beautiful digital experience.
                 </p>
 
-                <!-- Buttons -->
-                <div class="home-buttons">
+                <a href="contact.html" class="cta-btn">
+                    Let's Work Together →
+                </a>
 
-                    <a href="projects.html" class="btn btn-primary">
-                        Explore My Work
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer-section">
+        <div class="container">
+
+            <div class="row gy-5 footer-main">
+
+                <div class="col-lg-4 col-md-6">
+
+                    <a href="index.html" class="footer-logo">
+                        <img src="images/CareerCanvas_Logo.png" alt="CareerCanvas Logo">
                     </a>
 
-                    <a href="contact.html" class="btn btn-outline">
-                        Let's Connect
+                    <p class="footer-description">
+                        Turning creative ideas into meaningful digital
+                        experiences. I build modern, responsive and
+                        user-friendly websites with passion and purpose.
+                    </p>
+
+                    <div class="footer-social">
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="GitHub">GH</a>
+                        <a href="mailto:your@email.com" aria-label="Email">@</a>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+
+                    <h5 class="footer-heading">Explore</h5>
+
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Me</a></li>
+                        <li><a href="skills.html">My Skills</a></li>
+                        <li><a href="projects.html">My Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5 class="footer-heading">What I Do</h5>
+
+                    <ul class="footer-links">
+                        <li><a href="skills.html">Frontend Development</a></li>
+                        <li><a href="skills.html">Backend Development</a></li>
+                        <li><a href="skills.html">WordPress Development</a></li>
+                        <li><a href="skills.html">Website Customization</a></li>
+                        <li><a href="skills.html">Responsive Design</a></li>
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5 class="footer-heading">Let's Connect</h5>
+
+                    <p class="footer-contact-text">
+                        Have a project idea or want to work together?
+                        Feel free to get in touch.
+                    </p>
+
+                    <a href="mailto:iqrarasheed1157@email.com" class="footer-email">
+                        iqrarasheed1157@email.com
+                    </a>
+
+                    <a href="contact.html" class="footer-contact-btn">
+                        Contact Me →
                     </a>
 
                 </div>
 
-                <!-- Social Links -->
-                <div class="social-links">
-
-                    <a href="#">LinkedIn</a>
-                    <a href="#">GitHub</a>
-                    <a href="#">Email</a>
-
-                </div>
-
             </div>
 
-            <!-- Right Profile Image -->
-            <div class="col-lg-5 text-center">
+            <div class="footer-bottom">
 
-                <div class="home-image">
-
-                    <img src="images/profile.png"
-                         alt="Profile Picture">
-
-                </div>
-
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- ================= INTRODUCTION SECTION ================= -->
-
-<section class="intro-section">
-
-    <div class="container text-center">
-
-        <p class="section-subtitle">
-            A LITTLE ABOUT MY WORK
-        </p>
-
-        <h2>Building Digital Experiences That Matter</h2>
-
-        <p class="intro-description">
-            I believe a great website is more than just its appearance.
-            It should be visually appealing, easy to navigate and
-            deliver a smooth user experience. I combine creativity
-            and technical skills to develop websites that bring
-            ideas to life.
-        </p>
-
-        <a href="about.html" class="learn-more">
-            Discover My Journey →
-        </a>
-
-    </div>
-
-</section>
-
-<!-- ================= EXPERTISE SECTION ================= -->
-
-<section class="expertise-section">
-
-    <div class="container">
-
-        <!-- Section Heading -->
-        <div class="text-center mb-5">
-
-            <p class="section-subtitle">
-                WHAT I SPECIALIZE IN
-            </p>
-
-            <h2>My Expertise</h2>
-
-            <p class="expertise-intro">
-                Combining technical knowledge and creativity
-                to build better web experiences.
-            </p>
-
-        </div>
-
-
-        <div class="row g-4">
-
-            <!-- Frontend Development -->
-            <div class="col-md-4">
-
-                <div class="expertise-card">
-
-                    <h4>Frontend Development</h4>
-
-                    <p>
-                        Designing clean, attractive and responsive
-                        interfaces using HTML, CSS, Bootstrap
-                        and JavaScript.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- Backend Development -->
-            <div class="col-md-4">
-
-                <div class="expertise-card">
-
-                    <h4>Backend Development</h4>
-
-                    <p>
-                        Working on website functionality,
-                        server-side logic and database
-                        integration to create dynamic websites.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- WordPress Development -->
-            <div class="col-md-4">
-
-                <div class="expertise-card">
-
-                    <h4>WordPress Development</h4>
-
-                    <p>
-                        Creating and customizing professional
-                        websites with WordPress and Elementor,
-                        focusing on design, functionality and usability.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- Call To Action Section -->
-<section class="cta-section">
-    <div class="container text-center">
-        <h2>Have a project in <span>mind?</span></h2>
-        <p>Let's discuss how we can turn your idea into a website.</p>
-        <a href="contact.html" class="cta-btn">Let's Talk</a>
-    </div>
-</section>
-
-
-
-<!-- ================= PROFESSIONAL FOOTER ================= -->
-
-<footer class="footer-section">
-
-    <div class="container">
-
-        <!-- Footer Main Content -->
-        <div class="row gy-5 footer-main">
-
-            <!-- Brand Column -->
-            <div class="col-lg-4 col-md-6">
-
-                <a href="index.html" class="footer-logo">
-                    <img src="images/CareerCanvas_Logo.png"
-                         alt="CareerCanvas Logo">
-                </a>
-
-                <p class="footer-description">
-                    Turning creative ideas into meaningful digital
-                    experiences. I build modern, responsive and
-                    user-friendly websites with passion and purpose.
+                <p>
+                    © 2026 <span>CareerCanvas</span>. All Rights Reserved.
                 </p>
 
-                <div class="footer-social">
-                    <a href="#" aria-label="LinkedIn">in</a>
-                    <a href="#" aria-label="GitHub">GH</a>
-                    <a href="mailto:your@email.com" aria-label="Email">@</a>
-                </div>
-
-            </div>
-
-
-            <!-- Navigation Column -->
-            <div class="col-lg-2 col-md-6">
-
-                <h5 class="footer-heading">Explore</h5>
-
-                <ul class="footer-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About Me</a></li>
-                    <li><a href="skills.html">My Skills</a></li>
-                    <li><a href="projects.html">My Projects</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-
-            </div>
-
-
-            <!-- Services Column -->
-            <div class="col-lg-3 col-md-6">
-
-                <h5 class="footer-heading">What I Do</h5>
-
-                <ul class="footer-links">
-                    <li><a href="skills.html">Frontend Development</a></li>
-                    <li><a href="skills.html">Backend Development</a></li>
-                    <li><a href="skills.html">WordPress Development</a></li>
-                    <li><a href="skills.html">Website Customization</a></li>
-                    <li><a href="skills.html">Responsive Design</a></li>
-                </ul>
-
-            </div>
-
-
-            <!-- Contact Column -->
-            <div class="col-lg-3 col-md-6">
-
-                <h5 class="footer-heading">Let's Connect</h5>
-
-                <p class="footer-contact-text">
-                    Have a project idea or want to work together?
-                    Feel free to get in touch.
-                </p>
-
-                <a href="mailto:your@email.com" class="footer-email">
-                    your@email.com
-                </a>
-
-                <p class="availability">
-                    <span class="availability-dot"></span>
-                    Open to Opportunities
-                </p>
-
-                <a href="contact.html" class="footer-contact-btn">
-                    Contact Me →
-                </a>
+                <p>Designed & Developed with Passion.</p>
 
             </div>
 
         </div>
+    </footer>
 
 
-        <!-- Footer Bottom -->
-        <div class="footer-bottom">
+    <!-- Bootstrap JS (Navbar Toggle) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 
-            <p>
-                © 2026 <span>CareerCanvas</span>. All Rights Reserved.
-            </p>
-
-            <p>
-                Designed & Developed with Passion.
-            </p>
-
-        </div>
-
-    </div>
-
-</footer>
-
-
-
-<!--JS Bootstrap-->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-        crossorigin="anonymous"></script>
-</body>  
+</body>
 </html>

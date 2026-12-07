@@ -1,0 +1,1095 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerCanvas | Contact Me</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: #F4F7FA;
+            color: #123458;
+        }
+
+        /* ================= HEADER ================= */
+
+        .navbar-bg {
+            background-color: #123458;
+            padding: 12px 0;
+        }
+
+        .navbar-brand img {
+            width: 220px;
+            height: auto;
+        }
+
+        .navbar-nav .nav-link {
+            color: #FFFFFF !important;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 10px 16px !important;
+            margin-left: 5px;
+            transition: 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: #4E8D9C !important;
+        }
+
+        .navbar {
+            border-top: 4px solid #4E8D9C;
+        }
+
+        .navbar-toggler {
+            border: 1px solid #4E8D9C;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        /* ================= HERO SECTION ================= */
+
+        .contact-hero {
+            background: linear-gradient(135deg, #E5EEF2, #F4F7FA);
+            padding: 85px 0;
+            text-align: center;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #FFFFFF;
+            color: #4E8D9C;
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .contact-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .contact-hero h1 span {
+            color: #4E8D9C;
+        }
+
+        .contact-hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #52616B;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        /* ================= CONTACT SECTION ================= */
+
+        .contact-section {
+            padding: 85px 0;
+        }
+
+        .section-label {
+            color: #4E8D9C;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 37px;
+            font-weight: 700;
+            margin: 12px 0 15px;
+        }
+
+        .section-description {
+            color: #52616B;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* CONTACT INFORMATION */
+
+        .contact-info-box {
+            background: #123458;
+            color: #FFFFFF;
+            padding: 38px;
+            border-radius: 15px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info-box::after {
+            content: "";
+            width: 200px;
+            height: 200px;
+            border: 35px solid rgba(78, 141, 156, 0.15);
+            border-radius: 50%;
+            position: absolute;
+            right: -85px;
+            bottom: -90px;
+        }
+
+        .contact-info-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .contact-info-box > p {
+            color: #D2DEE8;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            margin-bottom: 27px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-icon {
+            min-width: 48px;
+            height: 48px;
+            background: #4E8D9C;
+            color: #FFFFFF;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .contact-detail h5 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .contact-detail a,
+        .contact-detail span {
+            color: #D2DEE8;
+            font-size: 13px;
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .contact-detail a:hover {
+            color: #4E8D9C;
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 35px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-social a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .contact-social a:hover {
+            background: #4E8D9C;
+            border-color: #4E8D9C;
+            transform: translateY(-4px);
+        }
+
+        /* CONTACT FORM */
+
+        .contact-form-box {
+            background: #FFFFFF;
+            padding: 38px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(18, 52, 88, 0.07);
+            height: 100%;
+        }
+
+        .contact-form-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .contact-form-box > p {
+            color: #52616B;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #123458;
+            margin-bottom: 9px;
+        }
+
+        .form-control {
+            background: #F4F7FA;
+            border: 1px solid #E0E8ED;
+            border-radius: 6px;
+            padding: 13px 15px;
+            font-size: 14px;
+            color: #123458;
+            transition: 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: #FFFFFF;
+            border-color: #4E8D9C;
+            box-shadow: 0 0 0 3px rgba(78, 141, 156, 0.12);
+        }
+
+        .form-control::placeholder {
+            color: #9AAAB5;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .send-btn {
+            background: #123458;
+            color: #FFFFFF;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .send-btn:hover {
+            background: #4E8D9C;
+            transform: translateY(-3px);
+        }
+
+        /* ================= WHY CONTACT ME ================= */
+
+        .connect-section {
+            padding: 75px 0;
+            background: #E5EEF2;
+        }
+
+        .connect-card {
+            background: #FFFFFF;
+            padding: 30px 25px;
+            border-radius: 12px;
+            height: 100%;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .connect-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(18, 52, 88, 0.08);
+        }
+
+        .connect-icon {
+            width: 58px;
+            height: 58px;
+            background: #123458;
+            color: #FFFFFF;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin: 0 auto 20px;
+        }
+
+        .connect-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .connect-card p {
+            color: #52616B;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        /* ================= CTA ================= */
+
+        .contact-cta {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-box {
+            background: #123458;
+            padding: 55px 25px;
+            border-radius: 15px;
+            color: #FFFFFF;
+        }
+
+        .cta-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .cta-box p {
+            color: #D2DEE8;
+            max-width: 600px;
+            margin: 0 auto 25px;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #4E8D9C;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 12px 27px;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background: #FFFFFF;
+            color: #123458;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer-section {
+            background: #123458;
+            color: #FFFFFF;
+            padding: 70px 0 20px;
+        }
+
+        .footer-main {
+            padding-bottom: 45px;
+        }
+
+        .footer-logo {
+            width: 200px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .footer-description {
+            color: #D2DEE8;
+            line-height: 1.8;
+            font-size: 14px;
+            max-width: 300px;
+        }
+
+        .footer-heading {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 22px;
+            color: #FFFFFF;
+        }
+
+        .footer-heading::after {
+            content: "";
+            display: block;
+            width: 35px;
+            height: 3px;
+            background: #4E8D9C;
+            margin-top: 10px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 13px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #D2DEE8;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #4E8D9C;
+            padding-left: 5px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .footer-social a {
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: #4E8D9C;
+            border-color: #4E8D9C;
+            transform: translateY(-4px);
+        }
+
+        .footer-contact-text {
+            color: #D2DEE8;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .footer-contact-btn {
+            display: inline-block;
+            background: #4E8D9C;
+            color: #FFFFFF;
+            padding: 10px 22px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .footer-contact-btn:hover {
+            background: #FFFFFF;
+            color: #123458;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.18);
+            padding-top: 22px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #D2DEE8;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 991px) {
+
+            .navbar-nav {
+                padding-top: 12px;
+            }
+
+            .navbar-nav .nav-link {
+                margin-left: 0;
+                padding: 10px 5px !important;
+            }
+
+            .contact-hero h1 {
+                font-size: 43px;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            .contact-hero {
+                padding: 65px 0;
+            }
+
+            .contact-hero h1 {
+                font-size: 36px;
+            }
+
+            .contact-section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 31px;
+            }
+
+            .contact-info-box,
+            .contact-form-box {
+                padding: 27px;
+            }
+
+            .connect-section {
+                padding: 60px 0;
+            }
+
+            .cta-box h2 {
+                font-size: 29px;
+            }
+
+            .footer-section {
+                padding-top: 55px;
+            }
+
+            .footer-main {
+                padding-bottom: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <nav class="navbar navbar-expand-lg navbar-light navbar-bg shadow shadow-lg border-top border-primary sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="CareerCanvas Logo">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#CV">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="CV">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="skills.html">Skills</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="projects.html">Projects</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">Contact</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="contact-hero">
+
+        <div class="container">
+
+            <span class="hero-tag">
+                <i class="fas fa-paper-plane me-2"></i> Get In Touch
+            </span>
+
+            <h1>
+                Let's Start a
+                <span>Conversation.</span>
+            </h1>
+
+            <p>
+                Have a question, an exciting project idea, or simply want
+                to connect? I'd love to hear from you. Feel free to send
+                me a message!
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CONTACT FORM & DETAILS ================= -->
+
+    <section class="contact-section">
+
+        <div class="container">
+
+            <div class="row g-4 align-items-stretch">
+
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="col-lg-5">
+
+                    <div class="contact-info-box">
+
+                        <h3>Let's Connect</h3>
+
+                        <p>
+                            I'm always open to discussing new ideas,
+                            learning opportunities, collaborations,
+                            and interesting web development projects.
+                        </p>
+
+
+                        <div class="contact-detail">
+
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+
+                            <div>
+                                <h5>Email Address</h5>
+                                <a href="mailto:iqrarasheed1157@email.com">
+                                    iqrarasheed1157@email.com
+                                </a>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-detail">
+
+                            <div class="contact-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+
+                            <div>
+                                <h5>Professional Interest</h5>
+                                <span>Web Development & WordPress</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-detail">
+
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+
+                            <div>
+                                <h5>Response Time</h5>
+                                <span>I'll try to respond as soon as possible.</span>
+                            </div>
+
+                        </div>
+
+
+                        <h5 class="mt-4 mb-3">Follow Me</h5>
+
+                        <div class="contact-social">
+
+                            <a href="#" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+
+                            <a href="#" aria-label="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+
+                            <a href="mailto:iqrarasheed1157@email.com" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTACT FORM -->
+
+                <div class="col-lg-7">
+
+                    <div class="contact-form-box">
+
+                        <h3>Send Me a Message</h3>
+
+                        <p>
+                            Fill out the form below and tell me how I can help you.
+                        </p>
+
+                        <form action="mailto:iqrarasheed1157@email.com" method="post" enctype="text/plain">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+
+                                    <label for="name" class="form-label">
+                                        Your Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="name"
+                                        name="Name"
+                                        placeholder="Enter your name"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="col-md-6">
+
+                                    <label for="email" class="form-label">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        class="form-control"
+                                        id="email"
+                                        name="Email"
+                                        placeholder="Enter your email"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="col-12">
+
+                                    <label for="subject" class="form-label">
+                                        Subject
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="subject"
+                                        name="Subject"
+                                        placeholder="What is your message about?"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="col-12">
+
+                                    <label for="message" class="form-label">
+                                        Your Message
+                                    </label>
+
+                                    <textarea
+                                        class="form-control"
+                                        id="message"
+                                        name="Message"
+                                        placeholder="Write your message here..."
+                                        required
+                                    ></textarea>
+
+                                </div>
+
+
+                                <div class="col-12">
+
+                                    <button type="submit" class="send-btn">
+                                        Send Message
+                                        <i class="fas fa-paper-plane ms-2"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= WHY CONNECT ================= -->
+
+    <section class="connect-section">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <span class="section-label">Let's Work Together</span>
+
+                <h2 class="section-title">What Can We Discuss?</h2>
+
+                <p class="section-description">
+                    I'm interested in connecting with people and exploring
+                    opportunities that help me grow as a developer.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="connect-card">
+
+                        <div class="connect-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+
+                        <h4>Web Development</h4>
+
+                        <p>
+                            Let's discuss website ideas, frontend development,
+                            and creating responsive web experiences.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="connect-card">
+
+                        <div class="connect-icon">
+                            <i class="fab fa-wordpress"></i>
+                        </div>
+
+                        <h4>WordPress Projects</h4>
+
+                        <p>
+                            Interested in WordPress website design,
+                            Elementor customization, and website improvements.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="connect-card">
+
+                        <div class="connect-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+
+                        <h4>Collaboration</h4>
+
+                        <p>
+                            Open to sharing ideas, learning together,
+                            and exploring creative collaboration opportunities.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CTA SECTION ================= -->
+
+    <section class="contact-cta">
+
+        <div class="container">
+
+            <div class="cta-box">
+
+                <h2>Thank You for Visiting!</h2>
+
+                <p>
+                    Your interest means a lot. Feel free to explore my
+                    portfolio and learn more about my skills and projects.
+                </p>
+
+                <a href="projects.html" class="cta-btn">
+                    Explore My Projects
+                    <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer-section">
+
+        <div class="container">
+
+            <div class="row g-4 footer-main">
+
+                <div class="col-lg-4 col-md-6">
+
+                    <img src="images/logo.png" alt="CareerCanvas Logo" class="footer-logo">
+
+                    <p class="footer-description">
+                        CareerCanvas is my personal portfolio where I showcase
+                        my skills, projects, experience, and passion for web development.
+                    </p>
+
+                    <div class="footer-social">
+
+                        <a href="#" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="#" aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+
+                        <a href="mailto:iqrarasheed1157@email.com" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-2 col-md-6">
+
+                    <h5 class="footer-heading">Explore</h5>
+
+                    <ul class="footer-links">
+
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Me</a></li>
+                        <li><a href="skills.html">My Skills</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5 class="footer-heading">What I Do</h5>
+
+                    <ul class="footer-links">
+
+                        <li><a href="skills.html">Frontend Development</a></li>
+                        <li><a href="skills.html">WordPress Development</a></li>
+                        <li><a href="skills.html">Website Design</a></li>
+                        <li><a href="skills.html">Responsive Websites</a></li>
+                        <li><a href="projects.html">Website Projects</a></li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5 class="footer-heading">Let's Connect</h5>
+
+                    <p class="footer-contact-text">
+                        Have a question, project idea, or collaboration in mind?
+                        Feel free to get in touch.
+                    </p>
+
+                    <a href="contact.html" class="footer-contact-btn">
+                        Contact Me
+                        <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>© 2026 CareerCanvas. All Rights Reserved.</p>
+
+                <p>Designed & Developed with Passion.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap JS for responsive navbar -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
